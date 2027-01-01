@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#151816" />
+    <title>Paris Atlas — City Explorer</title>
+    <meta
+      name="description"
+      content="Walk and drive a geographic reconstruction of Paris, explore its landmarks and step into panoramic street photographs."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/photos/eiffel.webp" as="image" />
+    <link rel="preload" href="/fonts/instrument-serif-400.ttf" as="font" type="font/ttf" crossorigin />
+    <script type="module" crossorigin src="/assets/index-ae8Elwqd.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CC5Wiioe.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <button class="brand" data-action="home" aria-label="Paris Atlas home">
+        <span class="brand-mark"></span><span>Paris <b>Atlas</b></span>
+      </button>
+      <div id="home-search"></div>
+      <button id="back-atlas" data-action="home"><i data-icon="map"></i> World map</button>
+      <button id="resume-session" data-action="resume" hidden>
+        <i data-icon="play"></i><span>Resume</span>
+      </button>
+      <div class="header-tools">
+        <button
+          class="icon-button audio"
+          data-action="sound"
+          aria-label="Enable city sound"
+          aria-pressed="false"
+          title="Enable city sound"
+        >
+          <i data-icon="muted"></i></button
+        ><span class="tool-line"></span>
+        <button
+          class="lighting"
+          data-action="lighting"
+          aria-label="Scene lighting"
+          aria-haspopup="true"
+          aria-expanded="false"
+        >
+          <i data-icon="sun"></i><span id="light-label">Sunrise</span><i data-icon="down"></i>
+        </button>
+        <button class="icon-button settings-button" data-action="settings" aria-label="Settings" aria-haspopup="dialog" title="Settings">
+          <i data-icon="settings"></i><span>Settings</span>
+        </button>
+      </div>
+    </header>
+    <main id="home" aria-label="Paris world map">
+      <div id="home-cartography" aria-label="Interactive map of Paris"></div>
+      <div class="world-heading">
+        <span><b></b> WORLD MAP</span>
+        <h1>Paris</h1>
+      </div>
+      <article id="place-preview" aria-labelledby="preview-name">
+        <div class="preview-photo">
+          <img id="preview-image" src="/photos/eiffel.webp" alt="" fetchpriority="high" />
+          <span id="preview-type">Monument</span>
+        </div>
+        <div class="preview-body">
+          <div class="preview-title">
+            <h2 id="preview-name">Tour Eiffel</h2>
+            <div class="preview-arrows">
+              <button id="previous-place" aria-label="Previous landmark"><i data-icon="left"></i></button
+              ><button id="next-place" aria-label="Next landmark"><i data-icon="right"></i></button>
+            </div>
+          </div>
+          <p class="preview-area"><i data-icon="pin"></i><span id="preview-area"></span></p>
+          <p id="preview-description"></p>
+          <label class="car-choice departure-car">
+            <img id="departure-car-image" width="82" height="44" alt="" />
+            <span class="departure-car-details">
+              <select id="departure-car" aria-label="Departure car" aria-describedby="departure-car-profile"></select>
+              <small id="departure-car-profile"></small>
+            </span>
+          </label>
+          <div class="preview-actions">
+            <button id="preview-walk"><i data-icon="walk"></i>Walk here</button>
+            <button id="preview-drive"><i data-icon="car"></i>Drive here</button>
+            <button
+              id="preview-gps"
+              title="Drive a route to this destination"
+              aria-label="Drive a route to this destination"
+            >
+              <i data-icon="route"></i>GPS
+            </button>
+          </div>
+        </div>
+      </article>
+      <div class="map-instruments">
+        <div class="map-zoom">
+          <button id="map-player" aria-label="Center on my position" title="Center on my position" hidden>
+            <i data-icon="locate"></i></button
+          ><button id="map-home" aria-label="Reset map view" title="Reset map view">
+            <i data-icon="compass"></i></button
+          ><button id="map-zoom-in" aria-label="Zoom in" title="Zoom in">+</button
+          ><button id="map-zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+        </div>
+        <div class="map-scale" aria-hidden="true"><span></span><b></b></div>
+      </div>
+      <div class="map-foot">
+        <div class="map-hint"><i data-icon="pin"></i> Select a landmark or drop a pin</div>
+        <span class="map-credit">© OpenStreetMap · Ville de Paris</span
+        ><button data-action="credits">Credits</button><button data-action="help">Controls</button>
+      </div>
+    </main>
+    <section id="explorer" hidden aria-label="3D city explorer">
+      <div id="viewport"></div>
+      <div class="explore-top">
+        <div class="place-hud">
+          <span class="eyebrow"><span class="tiny-square"></span> STREET EXPLORER</span>
+          <h2 id="hud-place"></h2>
+          <span id="hud-road"></span>
+          <div id="route-hud" hidden>
+            <div>
+              <span id="route-target"></span><strong id="route-step"></strong
+              ><span id="route-distance"></span>
+            </div>
+            <button type="button" id="route-cancel" aria-label="End directions" title="End directions">
+              ×
+            </button>
+          </div>
+        </div>
+        <div class="hud-buttons">
+          <button class="hud-btn" data-action="photos-near" title="Open a photographic street view">
+            <i data-icon="pano"></i><span>Street photo</span></button
+          ><button class="hud-btn" data-action="help" aria-label="Controls">
+            <i data-icon="keyboard"></i>
+          </button>
+        </div>
+      </div>
+      <div class="explore-bottom">
+        <div class="location-controls">
+          <div id="mini-map"></div>
+        </div>
+        <div class="motion-controls">
+          <label class="car-choice street-car"><i data-icon="car"></i><select id="street-car" aria-label="Choose your car" aria-describedby="departure-car-profile"></select></label>
+          <div class="switcher">
+            <button id="mode-walk" data-action="walk-mode"><i data-icon="walk"></i>Walk</button
+            ><button id="mode-drive" data-action="drive-mode"><i data-icon="car"></i>Drive</button>
+          </div>
+          <div id="speedometer" hidden>
+            <span id="speed">0</span> km/h
+            <button data-action="horn" title="Honk (H)" aria-label="Honk" aria-keyshortcuts="H">
+              <i data-icon="horn"></i>
+            </button>
+            <button data-action="camera" title="Change camera (C)" aria-label="Change camera">
+              <i data-icon="camera"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="touch-controls" aria-label="Movement controls">
+        <button data-input="forward" aria-label="Forward">↑</button
+        ><button data-input="left" aria-label="Left">←</button
+        ><button data-input="back" aria-label="Back">↓</button
+        ><button data-input="right" aria-label="Right">→</button>
+        <button data-input="sprint" class="touch-run" aria-label="Hold to run forward">Run</button>
+        <button data-input="brake" class="touch-brake" aria-label="Hold brake" hidden>Brake</button>
+      </div>
+    </section>
+    <div id="light-menu" hidden role="group" aria-label="Scene lighting">
+      <span class="eyebrow">3D SCENE LIGHTING</span
+      ><button data-light="sunrise"><i data-icon="sun"></i>Sunrise</button
+      ><button data-light="golden"><i data-icon="sun"></i>Golden morning</button
+      ><button data-light="daylight"><i data-icon="aperture"></i>Daylight</button
+      ><button data-light="dusk"><i data-icon="camera"></i>Blue hour</button>
+    </div>
+    <dialog id="info" class="sheet info-sheet"></dialog>
+    <dialog id="settings" class="sheet settings-sheet" aria-labelledby="settings-title">
+      <header class="settings-heading">
+        <span class="eyebrow">PARIS ATLAS</span>
+        <h2 id="settings-title">Settings</h2>
+        <button class="sheet-close" type="submit" form="settings-close" aria-label="Close settings">
+          <i data-icon="close"></i>
+        </button>
+      </header>
+      <nav class="settings-tabs" aria-label="Settings sections">
+        <button type="button" data-section="general" aria-pressed="false" aria-controls="settings-general">General</button>
+        <button type="button" data-section="graphics" aria-pressed="true" aria-controls="settings-graphics" autofocus>Graphics</button>
+      </nav>
+      <div class="settings-content">
+        <section id="settings-general" aria-label="General" hidden>
+          <label class="setting-row">
+            <span><strong>Scene lighting</strong><small>Choose the time of day for walking and driving.</small></span>
+            <select name="lighting">
+              <option value="sunrise">Sunrise</option>
+              <option value="golden">Golden morning</option>
+              <option value="daylight">Daylight</option>
+              <option value="dusk">Blue hour</option>
+            </select>
+          </label>
+          <div class="setting-row">
+            <span><strong id="settings-sound-label">City sound</strong><small>Street ambience, footsteps, and traffic.</small></span>
+            <button type="button" class="setting-action" id="settings-sound" aria-labelledby="settings-sound-label" aria-pressed="false">Off</button>
+          </div>
+          <div class="setting-row">
+            <span><strong>Game controls</strong><small>Keyboard, mouse, and touch shortcuts.</small></span>
+            <button type="button" class="setting-action" data-action="help">View controls</button>
+          </div>
+        </section>
+        <section id="settings-graphics" aria-label="Graphics">
+          <div class="settings-preview" id="graphics-status" role="status"></div>
+          <label class="setting-row">
+            <span><strong>Rendering preset</strong><small>Cinematic adds HDR lighting and post-processing. Balanced is lighter on the GPU.</small></span>
+            <select name="quality">
+              <option value="cinematic">Cinematic</option>
+              <option value="balanced">Balanced</option>
+            </select>
+          </label>
+          <fieldset id="cinematic-settings">
+            <legend>Anti-aliasing</legend>
+            <label class="setting-row">
+              <span><strong>MSAA</strong><small>Smooths close edges, such as car trim and window frames.</small></span>
+              <select name="msaa">
+                <option value="auto">Auto</option>
+                <option value="0">Off</option>
+                <option value="2">2×</option>
+                <option value="4">4×</option>
+              </select>
+            </label>
+            <label class="setting-row">
+              <span><strong>Temporal filtering</strong><small>Reduces shimmer on distant detail using recent frames.</small></span>
+              <input class="setting-switch" type="checkbox" role="switch" name="temporal" />
+            </label>
+            <div class="settings-divider">Post-processing</div>
+            <label class="setting-row">
+              <span><strong>Bloom and halation</strong><small>Adds a soft glow around lamps and bright highlights.</small></span>
+              <input class="setting-switch" type="checkbox" role="switch" name="bloom" />
+            </label>
+            <label class="setting-row">
+              <span><strong>Contact shading</strong><small>Deepens shading where surfaces meet.</small></span>
+              <input class="setting-switch" type="checkbox" role="switch" name="contact" />
+            </label>
+          </fieldset>
+        </section>
+      </div>
+      <footer class="settings-footer">
+        <button type="button" class="settings-reset">Reset graphics</button>
+        <form method="dialog" id="settings-close"><button class="settings-done">Done</button></form>
+      </footer>
+    </dialog>
+    <div id="loading" hidden role="status">
+      <div class="loading-inner">
+        <span class="loading-mark brand-mark"></span><span class="eyebrow">PARIS ATLAS</span>
+        <h2 id="loading-title">Entering Paris</h2>
+        <p id="loading-text">Loading the surrounding streets…</p>
+        <span class="loading-line"></span><button class="text-btn" id="cancel-load">Return to atlas</button>
+      </div>
+    </div>
+    <div id="toast" role="status" hidden></div>
+  <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a733f1734d2a6051',t:'MTc5ODgzMTg3NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a733f1734d2a6051',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
